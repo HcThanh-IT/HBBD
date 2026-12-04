@@ -4,47 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script src="./app.js" defer></script>
     <!-- 🏷️ Tiêu đề và mô tả -->
-  <title>Happy Birthday  🎂💖</title>
-  <meta name="description" content="Trang chúc mừng sinh nhật đặc biệt dành cho  — với âm nhạc, hiệu ứng và lời chúc dễ thương từ người yêu 💌" />
-  <meta name="keywords" content="Happy Birthday, Chúc mừng sinh nhật, Love, Sinh nhật, Quà online, " />
-  <meta name="author" content="Hoàng Chí Thanh" />
+    <title>Happy Birthday 🎂💖</title>
+    <meta name="description" content="Trang chúc mừng sinh nhật đặc biệt dành cho — với âm nhạc, hiệu ứng và lời chúc dễ thương từ người yêu 💌" />
+    <meta name="keywords" content="Happy Birthday, Chúc mừng sinh nhật, Love, Sinh nhật, Quà online," />
+    <meta name="author" content="Hoàng Chí Thanh" />
 
-  <!-- 📱 Hiển thị tốt trên điện thoại -->
-  <meta name="theme-color" content="#ff69b4" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- 📱 Hiển thị tốt trên điện thoại -->
+    <meta name="theme-color" content="#ff69b4" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <!-- 🫶 Chia sẻ mạng xã hội (Open Graph / Facebook / Zalo / Messenger) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Happy Birthday  🎉" />
-  <meta property="og:description" content="Trang chúc mừng sinh nhật💕" />
-  <meta property="og:image" content="https://hcthanh-it.github.io/HBBD/image/img.jpg" />
-  <meta property="og:url" content="https://hcthanh-it.github.io/HBBD/" />
+    <!-- 🫶 Chia sẻ mạng xã hội (Open Graph / Facebook / Zalo / Messenger) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Happy Birthday 🎉" />
+    <meta property="og:description" content="Trang chúc mừng sinh nhật💕" />
+    <meta property="og:image" content="https://hcthanh-it.github.io/HBBD/image/img.jpg" />
+    <meta property="og:url" content="https://hcthanh-it.github.io/HBBD/" />
 
-  <!-- 🐦 Twitter Card (khi chia sẻ trên X / Twitter) -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Happy Birthday  🎂" />
-  <meta name="twitter:description" content="Lời chúc sinh nhật đặc biệt kèm âm nhạc và hiệu ứng 💖" />
-  <meta name="twitter:image" content="https://hcthanh-it.github.io/HappyBirthdayEmYeu/HBBD/image/img.jpg" />
+    <!-- 🐦 Twitter Card (khi chia sẻ trên X / Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Happy Birthday 🎂" />
+    <meta name="twitter:description" content="Lời chúc sinh nhật đặc biệt kèm âm nhạc và hiệu ứng 💖" />
+    <meta name="twitter:image" content="https://hcthanh-it.github.io/HappyBirthdayEmYeu/HBBD/image/img.jpg" />
 
-  <!-- 📦 Liên kết stylesheet & thư viện -->
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer" />
+    <!-- 📦 Liên kết stylesheet & thư viện -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-    crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+        crossorigin="anonymous"></script>
 
-  <!-- 💖 Favicon -->
-  <link rel="icon" type="image/png" href="./image/smiley_icon.png" />
+    <!-- 💖 Favicon -->
+    <link rel="icon" type="image/png" href="./image/smiley_icon.png" />
+
+    <!-- Chạy sau khi DOM có sẵn để gán URL cho #loveFrame -->
+    <script src="./app.js" defer></script>
 </head>
 
 <body>
@@ -90,6 +91,34 @@
     <audio id="bgm" loop preload="auto">
         <source src="./love/music.mp3" type="audio/mpeg">
     </audio>
+
+    <script>
+        (function () {
+            const currentParams = new URLSearchParams(window.location.search);
+            const targetUrl = new URL("./love/love.html", window.location.href);
+
+            ["name", "h2", "p", "img1", "img2", "img3"].forEach((key) => {
+                const val = currentParams.get(key);
+                if (val) {
+                    targetUrl.searchParams.set(key, val);
+                }
+            });
+
+            window.loveFrameTargetUrl = targetUrl.toString();
+
+            const recipientName = currentParams.get("name");
+            if (recipientName) {
+                document.title = `Happy Birthday ${recipientName} 🎂💖`;
+                const descMeta = document.querySelector('meta[name="description"]');
+                if (descMeta) {
+                    descMeta.setAttribute(
+                        "content",
+                        `Trang chúc mừng sinh nhật đặc biệt dành cho ${recipientName} — với âm nhạc, hiệu ứng và lời chúc dễ thương từ người yêu 💌`
+                    );
+                }
+            }
+        })();
+    </script>
 </body>
 
 </html>
