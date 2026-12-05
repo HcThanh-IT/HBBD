@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="love.css">
     <title>Love</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
+
 <body>
     <div class="wrapper">
         <div class="formInput">
@@ -119,35 +123,56 @@
 </body>
 <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
 <script>
+    const IBB_PREFIX = "https://i.ibb.co/";
     const params = new URLSearchParams(window.location.search);
 
-    if (params.get('img1')) document.getElementById('sliderImg1').src = params.get('img1');
-    if (params.get('img2')) document.getElementById('sliderImg2').src = params.get('img2');
-    if (params.get('img3')) document.getElementById('sliderImg3').src = params.get('img3');
+    function resolveImgSrc(raw) {
+        if (!raw) return "";
+        const clean = String(raw).trim();
+        if (/^https?:\/\//i.test(clean)) return clean;
+        return IBB_PREFIX + clean.replace(/^\/+/, "");
+    }
 
-    const textToType = params.get('name') || "HcThanh ❤";
-    const textLetterH2 = params.get('h2') || "Gửi .....!";
-    const textLetterP = params.get('p') || "Lời chúc ở đây!.....";
+    function applySliderImages() {
+        ["img1", "img2", "img3"].forEach((key, idx) => {
+            const val = params.get(key);
+            const imgEl = document.getElementById(`sliderImg${idx + 1}`);
+            if (val && imgEl) {
+                const resolved = resolveImgSrc(val);
+                imgEl.setAttribute("src", resolved);
+                imgEl.src = resolved;
+            }
+        });
+    }
 
-    $(window).on('load', function (event) {
-        $('body').removeClass('preloading');
-        $('.loadingLove').delay(1000).fadeOut('fast');
+    applySliderImages();
+    document.addEventListener("DOMContentLoaded", applySliderImages);
+    window.addEventListener("load", applySliderImages);
+
+    const textToType = params.get("name") || "HcThanh ❤";
+    const textLetterH2 = params.get("h2") || "Gửi .....!";
+    const textLetterP = params.get("p") || "Lời chúc ở đây!.....";
+
+    $(window).on("load", function () {
+        applySliderImages();
+        $("body").removeClass("preloading");
+        $(".loadingLove").delay(1000).fadeOut("fast");
 
         function getHeart(e) {
             let ele = document.createElement("div");
             ele.className = "element";
             document.querySelector("body").prepend(ele);
-            ele.style.left = e.clientX + 'px';
-            ele.style.top = e.clientY - 10 + 'px';
+            ele.style.left = e.clientX + "px";
+            ele.style.top = e.clientY - 10 + "px";
             setTimeout(() => {
                 let text = document.querySelectorAll(".element")[0],
                     directionX = Math.random() < .5 ? -1 : 1,
                     directionY = Math.random() < .5 ? -1 : 1;
 
-                text.style.left = parseInt(text.style.left) - (directionX * (Math.random() * 100)) + 'px';
-                text.style.top = parseInt(text.style.top) - (directionY * (Math.random() * 100)) + 'px';
+                text.style.left = parseInt(text.style.left) - (directionX * (Math.random() * 100)) + "px";
+                text.style.top = parseInt(text.style.top) - (directionY * (Math.random() * 100)) + "px";
                 text.style.opacity = 0;
-                text.style.transform = 'scale(0.4)';
+                text.style.transform = "scale(0.4)";
                 text.innerHTML = "💗";
                 text.style.zIndex = "100";
 
@@ -165,8 +190,8 @@
             let ele = document.createElement("div");
             ele.className = "heartRain";
             document.querySelector("body").prepend(ele);
-            ele.style.left = e.clientX - 10 + 'px';
-            ele.style.top = e.clientY - 10 + 'px';
+            ele.style.left = e.clientX - 10 + "px";
+            ele.style.top = e.clientY - 10 + "px";
             ele.innerHTML = "💗";
             setTimeout(() => {
                 ele.style.top = "calc(85% - 25px)";
@@ -183,7 +208,7 @@
             getHeart(e);
         };
 
-        const inputField = document.getElementById('inputField');
+        const inputField = document.getElementById("inputField");
         const typingSpeed = 100;
 
         let charIndex = 0;
@@ -226,7 +251,7 @@
 
     // .textLetter text h2
     let indexText = 0;
-    let textLetter = document.querySelector('.textLetter h2');
+    let textLetter = document.querySelector(".textLetter h2");
     let timoutTextLetter;
 
     function textCharLetter() {
@@ -244,7 +269,7 @@
 
     function funcTimeoutLetter() {
         indexText = 0;
-        textLetter.textContent = '';
+        textLetter.textContent = "";
         clearInterval(timoutTextLetter);
         timoutTextLetter = setInterval(() => {
             textCharLetter();
@@ -253,7 +278,7 @@
 
     // chữ của thư bạn muốn gửi
     let indexTextContent = 0;
-    let textLetterContent = document.querySelector('.contentLetter');
+    let textLetterContent = document.querySelector(".contentLetter");
     let timoutTextLetterContent;
 
     function textCharLetterContent() {
@@ -268,7 +293,7 @@
 
     function funcTimeoutLetterContent() {
         indexTextContent = 0;
-        textLetterContent.textContent = '';
+        textLetterContent.textContent = "";
         clearInterval(timoutTextLetterContent);
         timoutTextLetterContent = setInterval(() => {
             textCharLetterContent();
@@ -314,9 +339,10 @@
 
     document.querySelector(".fa-xmark").addEventListener("click", function () {
         indexTextContent = 0;
-        textLetterContent.textContent = '';
+        textLetterContent.textContent = "";
         clearInterval(timoutTextLetterContent);
         $(".wrapperLetterForm").fadeOut();
     });
 </script>
+
 </html>
